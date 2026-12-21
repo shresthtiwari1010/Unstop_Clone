@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Unstop Educational Clone — Big-Data &amp; Full-Stack Showcase</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Left Navigation Sidebar (Expanded by default like Unstop.com, collapsible via «) -->
+    <aside class="sidebar" id="sidebar" aria-label="Primary Navigation">
+      <div class="sidebar-inner">
+        <div class="sidebar-brand-row">
+          <a href="#/home" class="sidebar-logo" title="Unstop Educational Clone Home">
+            <span class="brand-circle-sm">un</span>
+            <span class="brand-word-rest nav-label">stop</span>
+          </a>
+          <button class="sidebar-collapse-btn" id="sidebarCollapseBtn" title="Toggle Sidebar" aria-label="Toggle Sidebar">
+            <span class="material-icons-outlined">keyboard_double_arrow_left</span>
+          </button>
+        </div>
+
+        <button class="role-viewer-card" id="sidebarRoleBtn" type="button" title="Switch Viewing Role">
+          <div class="role-viewer-label nav-label">You're viewing as</div>
+          <div class="role-viewer-row">
+            <span class="role-avatar-icon">
+              <span class="material-icons-outlined">person</span>
+            </span>
+            <span class="role-viewer-value nav-label" id="sidebarRoleLabel">Talent</span>
+            <span class="material-icons-outlined role-chevron nav-label">expand_more</span>
+          </div>
+        </button>
+
+        <button class="host-fab" id="openHostModal" title="Post / Host an Opportunity" aria-label="Post Opportunity">
+          <span class="material-icons-outlined">add</span>
+          <span class="nav-label">Post</span>
+        </button>
+
+        <nav class="sidebar-nav">
+          <a href="#/home" class="nav-item active" data-route="home">
+            <span class="material-icons-outlined">home</span>
+            <span class="nav-label">Home</span>
+          </a>
+          <a href="#/explore?category=internship" class="nav-item" data-route="internships">
+            <span class="material-icons-outlined">school</span>
+            <span class="nav-label">Internships</span>
+          </a>
+          <a href="#/explore?category=job" class="nav-item" data-route="jobs">
+            <span class="material-icons-outlined">work_outline</span>
+            <span class="nav-label">Jobs</span>
+          </a>
+          <a href="#/explore?category=competition" class="nav-item" data-route="competitions">
+            <span class="material-icons-outlined">emoji_events</span>
+            <span class="nav-label">Competitions</span>
+          </a>
+          <a href="#/explore" class="nav-item" data-route="explore">
+            <span class="material-icons-outlined">assignment_ind</span>
+            <span class="nav-label">Hiring Practice</span>
+          </a>
+          <a href="#/mock-tests" class="nav-item" data-route="mock-tests">
+            <span class="material-icons-outlined">fact_check</span>
+            <span class="nav-label">Mock Tests</span>
+          </a>
+          <a href="#/practice" class="nav-item" data-route="practice">
+            <span class="material-icons-outlined">lightbulb</span>
+            <span class="nav-label">Skill Practice</span>
+          </a>
+          <a href="#/mock-interviews" class="nav-item" data-route="speak-ai">
+            <span class="material-icons-outlined">extension</span>
+            <span class="nav-label">Speak AI</span>
+          </a>
+          <a href="#/mock-interviews" class="nav-item" data-route="mock-interviews">
+            <span class="material-icons-outlined">record_voice_over</span>
+            <span class="nav-label">Mock Interviews</span>
+          </a>
+          <a href="#/mentorships" class="nav-item" data-route="mentorships">
+            <span class="material-icons-outlined">person_outline</span>
+            <span class="nav-label">Mentorships</span>
+            <span class="material-icons-outlined chevron">chevron_right</span>
+          </a>
+          <a href="#/courses" class="nav-item" data-route="courses">
+            <span class="material-icons-outlined">auto_stories</span>
+            <span class="nav-label">Prep Zone</span>
+            <span class="material-icons-outlined chevron">chevron_right</span>
+          </a>
+          <a href="#/bigdata" class="nav-item nav-item-pro" data-route="bigdata" title="Unstop Pro &amp; Big-Data Architecture Lab">
+            <span class="material-icons-outlined">workspace_premium</span>
+            <span class="nav-label">Unstop Pro</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="sidebar-bottom">
+        <a href="#/profile" class="promo-mini" data-route="profile" title="My Activity &amp; Portfolio">
+          <span class="material-icons-outlined">campaign</span>
+          <span class="nav-label">My Activity</span>
+          <span class="material-icons-outlined chevron">chevron_right</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="workspace" id="workspace">
+      <!-- Top Sticky Header -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu">
+            <span class="material-icons-outlined">menu</span>
+          </button>
+          <a href="#/home" class="topbar-brand mobile-only-brand">
+            <span class="wordmark-sm">unstop</span>
+          </a>
+        </div>
+
+        <div class="search-wrap" id="searchWrap">
+          <span class="material-icons-outlined search-icon">search</span>
+          <input
+            type="text"
+            id="globalSearch"
+            placeholder="Search.."
+            autocomplete="off"
+          />
+          <div class="explore-dropdown" id="exploreDropdown">
+            <div class="explore-header-row">
+              <span class="explore-title" id="exploreDropTitle">Quick Explore</span>
+              <span class="search-ms-badge" id="searchLatencyBadge">FTS5 Ready</span>
+              <a href="#/explore" class="explore-all-link">Open 25K+ Browser →</a>
+            </div>
+            <div id="liveSearchResults" class="live-search-results"></div>
+            <div class="explore-chips" id="exploreQuickChips">
+              <a href="#/explore?category=job" class="explore-chip">Jobs</a>
+              <a href="#/explore?category=internship" class="explore-chip">Internships</a>
+              <a href="#/explore?category=competition" class="explore-chip">Competitions</a>
+              <a href="#/explore?category=hackathon" class="explore-chip">Hackathons</a>
+              <a href="#/explore?category=quiz" class="explore-chip">Quizzes</a>
+              <a href="#/practice" class="explore-chip">100 Days to Code</a>
+              <a href="#/mock-tests" class="explore-chip">Mock Tests</a>
+              <a href="#/bigdata" class="explore-chip">Big-Data Lab</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <a href="#/bigdata" class="topbar-icon-btn hide-sm" id="sseStatusPill" title="Big-Data Architecture &amp; Live SSE Telemetry">
+            <span class="material-icons-outlined">help_outline</span>
+            <span class="sse-dot-mini" id="sseStatusLabel" title="Live SSE Connected"></span>
+          </a>
+
+          <button class="btn-business-pill hide-sm" id="hostQuickBtn" title="Organizer ATS &amp; Business Console">
+            <span class="badge-sa">un</span>
+            <span>For Business</span>
+          </button>
+
+          <div class="notif-wrap" id="notifWrap">
+            <button class="topbar-icon-btn" id="notifBtn" aria-label="Notifications" title="Notifications">
+              <span class="material-icons-outlined">notifications_none</span>
+              <span class="notif-badge" id="notifBadge" style="display:none">0</span>
+            </button>
+            <div class="notif-dropdown" id="notifDropdown">
+              <div class="notif-head">
+                <strong>Notifications</strong>
+                <button id="markAllReadBtn" class="link-btn">Mark read</button>
+              </div>
+              <div id="notifList" class="notif-list"></div>
+            </div>
+          </div>
+
+          <a href="#/bigdata" class="topbar-icon-btn hide-sm" title="Live Telemetry &amp; System Stream">
+            <span class="material-icons-outlined">chat_bubble_outline</span>
+          </a>
+
+          <button class="avatar-circle-btn" id="authActionBtn" title="Account &amp; Role Switcher">
+            <span id="authBtnLabel">AS</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Dynamic SPA Content Outlet -->
+      <main id="appView" class="main-content"></main>
+
+      <!-- Persistent Footer (Matches Unstop Frames 6 & 7) -->
+      <footer class="site-footer">
+        <div class="footer-upper">
+          <div class="container">
+            <div class="footer-brand-row">
+              <div class="footer-brand">
+                <span class="footer-logo-mark"><span class="brand-circle-sm">un</span>stop</span>
+                <span class="tagline">Built with <span style="color:#E11D48">♥</span> in India for the world · Educational Big-Data Showcase</span>
+              </div>
+              <div class="social-links">
+                <a href="#/bigdata" title="Big-Data Inspector">DB</a>
+                <a href="#/explore" title="Explore 25K+">25K</a>
+                <a href="#/practice" title="Code Judge">VM</a>
+                <a href="#/organizer" title="Organizer ATS">ATS</a>
+                <a href="#/mock-tests" title="Mock Tests">MT</a>
+                <a href="#/mentorships" title="Mentorships">1:1</a>
+              </div>
+            </div>
+
+            <div class="stripe-border"></div>
+
+            <div class="footer-columns">
+              <div class="footer-col">
+                <h4>Products</h4>
+                <a href="#/explore">Brand &amp; Engage Talent</a>
+                <a href="#/organizer">Organizer ATS Pipeline</a>
+                <a href="#/bigdata">FTS5 Search Engine</a>
+                <a href="#/bigdata">LRU Cache &amp; Telemetry</a>
+                <a href="#/practice">VM Code Sandbox</a>
+                <h4>Legal</h4>
+                <a href="#/bigdata">Educational Showcase Notice</a>
+                <a href="#/profile">Account &amp; Demo Data</a>
+              </div>
+
+              <div class="footer-col">
+                <h4>Participate</h4>
+                <a href="#/explore?category=competition">Competitions &amp; Challenges</a>
+                <a href="#/explore?category=hackathon">Hackathons</a>
+                <a href="#/explore?category=quiz">Quizzes &amp; Assessments</a>
+                <a href="#/explore?category=scholarship">Scholarships &amp; Grants</a>
+                <h4>For Business</h4>
+                <a href="#/organizer">Post an Opportunity</a>
+                <a href="#/organizer">Candidate Screening ATS</a>
+                <a href="#/bigdata">Async Batch Ingestion</a>
+              </div>
+
+              <div class="footer-col">
+                <h4>Learn &amp; Practice</h4>
+                <a href="#/courses">Courses &amp; Prep Tracks</a>
+                <a href="#/practice">100-Day Coding Sprint</a>
+                <a href="#/practice?slug=code-conquest-lru-eviction-sim">Code Conquest</a>
+                <a href="#/mock-tests">Role-Based Mock Tests</a>
+                <a href="#/mock-interviews">Guided Mock Interviews</a>
+                <a href="#/mentorships">1:1 Mentorships</a>
+              </div>
+
+              <div class="footer-col footer-cta-col">
+                <div class="hiring-badge">We're <span class="hiring-pill-yellow">Hiring!</span></div>
+                <a href="#/organizer" class="footer-arrow-link">Host an Event ↗</a>
+                <a href="#/bigdata" class="footer-arrow-link">Inspect Architecture ↗</a>
+                <p class="stay-updated">Stay updated with opportunities (saved locally in SQLite):</p>
+                <form class="newsletter-box" id="newsletterForm">
+                  <input type="email" id="newsletterEmail" placeholder="Enter your email..." required />
+                  <button type="submit" aria-label="Subscribe">
+                    <span class="material-icons-outlined">send</span>
+                  </button>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-lower">
+          <div class="container">
+            <div class="locations-title">Jobs &amp; Opportunities by Location</div>
+            <div class="locations-grid">
+              <a href="#/explore?location=Hyderabad">Jobs in Hyderabad</a>
+              <a href="#/explore?location=Bengaluru">Jobs in Bangalore</a>
+              <a href="#/explore?location=Mumbai">Jobs in Mumbai</a>
+              <a href="#/explore?location=New%20Delhi">Jobs in Delhi</a>
+              <a href="#/explore?location=Kolkata">Jobs in Kolkata</a>
+              <a href="#/explore?location=Chennai">Jobs in Chennai</a>
+              <a href="#/explore?location=Pune">Jobs in Pune</a>
+              <a href="#/explore?location=Ahmedabad">Jobs in Ahmedabad</a>
+              <a href="#/explore?location=Jaipur">Jobs in Jaipur</a>
+              <a href="#/explore?location=Noida">Jobs in Noida</a>
+              <a href="#/explore?location=Gurugram">Jobs in Gurgaon</a>
+              <a href="#/explore?location=Remote">Remote / Online Jobs</a>
+            </div>
+            <div class="footer-bottom-bar">
+              <span>Educational Showcase Only · Not affiliated with Unstop.com · Powered by Node.js 24 &amp; SQLite FTS5</span>
+              <div class="trust-badges">
+                <span class="trust-secure">100% local &amp; safe</span>
+                <span>WAL Mode</span>
+                <span>FTS5 BM25</span>
+                <span>scrypt Auth</span>
+                <span>node:vm Sandbox</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Auth / Demo Switcher Modal -->
+  <div class="modal-backdrop" id="authModal" aria-hidden="true">
+    <div class="modal-card modal-wide">
+      <div class="modal-head">
+        <h3>Account &amp; Role Switcher</h3>
+        <button class="modal-close" data-close="authModal" aria-label="Close modal">
+          <span class="material-icons-outlined">close</span>
+        </button>
+      </div>
+
+      <div class="demo-switcher-box">
+        <div class="demo-switcher-title">One-Click Showcase Demo Accounts</div>
+        <div class="demo-role-grid">
+          <button type="button" class="demo-role-btn" data-demo-role="candidate">
+            <strong>Candidate Demo</strong>
+            <span>Aarav Sharma · IIT Delhi</span>
+          </button>
+          <button type="button" class="demo-role-btn" data-demo-role="organizer">
+            <strong>Organizer / Recruiter</strong>
+            <span>Neha Kulkarni · ATS Access</span>
+          </button>
+          <button type="button" class="demo-role-btn" data-demo-role="mentor">
+            <strong>Mentor Demo</strong>
+            <span>Rohan Verma · CloudScale</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="auth-tabs">
+        <button type="button" class="auth-tab active" data-auth-tab="login">Sign In</button>
+        <button type="button" class="auth-tab" data-auth-tab="register">Create Account</button>
+      </div>
+
+      <form id="loginForm" class="host-form">
+        <label>
+          Email
+          <input type="email" id="loginEmail" value="candidate@unstop-edu.local" required />
+        </label>
+        <label>
+          Password
+          <input type="password" id="loginPassword" value="Demo@123" required />
+        </label>
+        <button type="submit" class="btn-primary-pill full-width">Sign In</button>
+      </form>
+
+      <form id="registerForm" class="host-form" style="display:none">
+        <div class="form-row">
+          <label>
+            Full Name
+            <input type="text" id="regName" placeholder="e.g. Priya Nair" required />
+          </label>
+          <label>
+            Role
+            <select id="regRole">
+              <option value="candidate">Candidate / Student</option>
+              <option value="organizer">Organizer / Recruiter</option>
+            </select>
+          </label>
+        </div>
+        <label>
+          Email
+          <input type="email" id="regEmail" placeholder="priya@college.edu" required />
+        </label>
+        <div class="form-row">
+          <label>
+            College / Organization
+            <input type="text" id="regCollege" placeholder="BITS Pilani" />
+          </label>
+          <label>
+            Password (min 6 chars)
+            <input type="password" id="regPassword" minlength="6" required />
+          </label>
+        </div>
+        <button type="submit" class="btn-primary-pill full-width">Create Account &amp; Sign In</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Host an Opportunity Modal -->
+  <div class="modal-backdrop" id="hostModal" aria-hidden="true">
+    <div class="modal-card modal-wide">
+      <div class="modal-head">
+        <h3>Host &amp; Publish Opportunity (Indexed to FTS5)</h3>
+        <button class="modal-close" data-close="hostModal" aria-label="Close modal">
+          <span class="material-icons-outlined">close</span>
+        </button>
+      </div>
+      <div class="modal-alert">
+        <span class="material-icons-outlined">bolt</span>
+        Publishes directly into SQLite + FTS5 inverted index, invalidates search cache, and broadcasts a live SSE event.
+      </div>
+      <form id="hostEventForm" class="host-form">
+        <div class="form-row">
+          <label>
+            Category
+            <select id="eventCategory" required>
+              <option value="hackathon">Hackathon</option>
+              <option value="competition">Competition / Case</option>
+              <option value="internship">Internship</option>
+              <option value="job">Full-Time Job</option>
+              <option value="quiz">Quiz</option>
+              <option value="scholarship">Scholarship</option>
+            </select>
+          </label>
+          <label>
+            Domain
+            <select id="eventDomain">
+              <option>AI &amp; Machine Learning</option>
+              <option>Data Engineering &amp; Big Data</option>
+              <option>Full-Stack Engineering</option>
+              <option>Cloud &amp; DevOps</option>
+              <option>Product Management</option>
+              <option>FinTech &amp; Quant</option>
+            </select>
+          </label>
+        </div>
+        <label>
+          Opportunity Title
+          <input type="text" id="eventTitle" placeholder="e.g. Distributed AI Systems Challenge 2027" required />
+        </label>
+        <div class="form-row">
+          <label>
+            Organizer / Company
+            <input type="text" id="eventOrg" placeholder="e.g. CloudScale AI" required />
+          </label>
+          <label>
+            Mode
+            <select id="eventMode">
+              <option>Online</option>
+              <option>Hybrid</option>
+              <option>In Office</option>
+              <option>Work from Home</option>
+            </select>
+          </label>
+        </div>
+        <div class="form-row">
+          <label>
+            Location
+            <input type="text" id="eventLocation" value="Bengaluru" required />
+          </label>
+          <label>
+            Reward / Stipend / CTC Label
+            <input type="text" id="eventReward" placeholder="e.g. ₹2,00,000 + PPI" value="₹1,50,000 Prize" required />
+          </label>
+        </div>
+        <div class="form-row">
+          <label>
+            Max Team Size
+            <input type="number" id="eventTeamMax" min="1" max="10" value="3" />
+          </label>
+          <label>
+            Days Until Deadline
+            <input type="number" id="eventDays" min="1" max="180" value="14" />
+          </label>
+        </div>
+        <label>
+          Description
+          <textarea id="eventDesc" rows="3" placeholder="Outline challenge goals, rounds, and judging criteria..."></textarea>
+        </label>
+        <button type="submit" class="btn-primary-pill full-width">Publish Opportunity Live</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast"></div>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

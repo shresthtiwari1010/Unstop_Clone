@@ -1,0 +1,15 @@
+{
+  "name": "unstop-educational-clone",
+  "version": "1.0.0",
+  "description": "A-to-Z Unstop.com Educational Clone with Big-Data SQLite FTS5 Search, LRU Caching, Async Job Queue, Sandboxed Code Judge, and Organizer ATS",
+  "main": "server.js",
+  "scripts": {
+    "start": "node --no-warnings server.js",
+    "dev": "node --no-warnings --watch server.js",
+    "test": "node --no-warnings --test tests/api.test.js",
+    "seed": "node --no-warnings -e \"const { initDb } = require('./src/db'); const { seedDatabase } = require('./src/seed'); const db = initDb(); seedDatabase(db, { force: false }); console.log('Seed complete');\""
+  },
+  "engines": {
+    "node": ">=24.0.0"
+  }
+}
