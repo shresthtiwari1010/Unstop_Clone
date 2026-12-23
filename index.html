@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Unstop Educational Clone — Big-Data &amp; Full-Stack Showcase</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%231C4980'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='Arial,sans-serif' font-size='28' font-weight='800' fill='%23FFFFFF'%3Eun%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -25,8 +26,12 @@
           </button>
         </div>
 
-        <button class="role-viewer-card" id="sidebarRoleBtn" type="button" title="Switch Viewing Role">
-          <div class="role-viewer-label nav-label">You're viewing as</div>
+        <button class="host-fab" id="openHostModal" title="Post / Host an Opportunity" aria-label="Host">
+          <span class="material-icons-outlined">add</span>
+          <span class="nav-label">Post</span>
+        </button>
+
+        <button class="role-viewer-card" id="sidebarRoleBtn" type="button" title="Switch Viewing Role" style="display:none">
           <div class="role-viewer-row">
             <span class="role-avatar-icon">
               <span class="material-icons-outlined">person</span>
@@ -34,11 +39,6 @@
             <span class="role-viewer-value nav-label" id="sidebarRoleLabel">Talent</span>
             <span class="material-icons-outlined role-chevron nav-label">expand_more</span>
           </div>
-        </button>
-
-        <button class="host-fab" id="openHostModal" title="Post / Host an Opportunity" aria-label="Post Opportunity">
-          <span class="material-icons-outlined">add</span>
-          <span class="nav-label">Post</span>
         </button>
 
         <nav class="sidebar-nav">
@@ -88,18 +88,27 @@
             <span class="nav-label">Prep Zone</span>
             <span class="material-icons-outlined chevron">chevron_right</span>
           </a>
-          <a href="#/bigdata" class="nav-item nav-item-pro" data-route="bigdata" title="Unstop Pro &amp; Big-Data Architecture Lab">
-            <span class="material-icons-outlined">workspace_premium</span>
-            <span class="nav-label">Unstop Pro</span>
-          </a>
         </nav>
       </div>
 
       <div class="sidebar-bottom">
-        <a href="#/profile" class="promo-mini" data-route="profile" title="My Activity &amp; Portfolio">
-          <span class="material-icons-outlined">campaign</span>
-          <span class="nav-label">My Activity</span>
-          <span class="material-icons-outlined chevron">chevron_right</span>
+        <a href="#/organizer" class="sidebar-promo-card sidebar-promo-blue" data-route="organizer" title="Post a Job or Internship">
+          <div class="sidebar-promo-copy nav-label">
+            <strong>Post a Job or Internship</strong>
+            <span>Hire through jobs &amp; challenges.</span>
+          </div>
+          <span class="sidebar-promo-icon" aria-hidden="true">
+            <span class="material-icons-outlined">search</span>
+          </span>
+        </a>
+        <a href="#/mentorships" class="sidebar-promo-card sidebar-promo-purple" data-route="mentorships" title="Become a Mentor">
+          <div class="sidebar-promo-copy nav-label">
+            <strong>Become a Mentor</strong>
+            <span>Shape the next generation and build your legacy.</span>
+          </div>
+          <span class="sidebar-promo-icon" aria-hidden="true">
+            <span class="material-icons-outlined">auto_awesome</span>
+          </span>
         </a>
       </div>
     </aside>
@@ -156,7 +165,7 @@
             <span>For Business</span>
           </button>
 
-          <div class="notif-wrap" id="notifWrap">
+          <div class="notif-wrap" id="notifWrap" style="display:none">
             <button class="topbar-icon-btn" id="notifBtn" aria-label="Notifications" title="Notifications">
               <span class="material-icons-outlined">notifications_none</span>
               <span class="notif-badge" id="notifBadge" style="display:none">0</span>
@@ -170,12 +179,11 @@
             </div>
           </div>
 
-          <a href="#/bigdata" class="topbar-icon-btn hide-sm" title="Live Telemetry &amp; System Stream">
-            <span class="material-icons-outlined">chat_bubble_outline</span>
-          </a>
-
-          <button class="avatar-circle-btn" id="authActionBtn" title="Account &amp; Role Switcher">
-            <span id="authBtnLabel">AS</span>
+          <button class="btn-login-pill" id="authActionBtn" title="Sign In / Demo Role Switcher">
+            <span id="authBtnLabel">
+              <span class="material-icons-outlined" style="font-size:16px">login</span>
+              <span>Login</span>
+            </span>
           </button>
         </div>
       </header>
@@ -186,19 +194,35 @@
       <!-- Persistent Footer (Matches Unstop Frames 6 & 7) -->
       <footer class="site-footer">
         <div class="footer-upper">
+          <div class="footer-upper-notch" aria-hidden="true"></div>
           <div class="container">
             <div class="footer-brand-row">
               <div class="footer-brand">
-                <span class="footer-logo-mark"><span class="brand-circle-sm">un</span>stop</span>
-                <span class="tagline">Built with <span style="color:#E11D48">♥</span> in India for the world · Educational Big-Data Showcase</span>
+                <span class="footer-logo-mark"><span class="brand-circle-footer">un</span>stop</span>
+                <span class="tagline">Built with <span style="color:#E11D48">♥</span> in India for the world</span>
               </div>
-              <div class="social-links">
-                <a href="#/bigdata" title="Big-Data Inspector">DB</a>
-                <a href="#/explore" title="Explore 25K+">25K</a>
-                <a href="#/practice" title="Code Judge">VM</a>
-                <a href="#/organizer" title="Organizer ATS">ATS</a>
-                <a href="#/mock-tests" title="Mock Tests">MT</a>
-                <a href="#/mentorships" title="Mentorships">1:1</a>
+              <div class="social-links" aria-label="Quick Showcase Links">
+                <a href="#/bigdata" title="Big-Data Inspector" aria-label="Big-Data">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                </a>
+                <a href="#/explore" title="Explore 25K+" aria-label="Explore">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>
+                </a>
+                <a href="#/organizer" title="Organizer ATS" aria-label="ATS">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z"/></svg>
+                </a>
+                <a href="#/practice" title="Code Judge" aria-label="Code">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M12 2.04c-5.5 0-10 4.49-10 10.02 0 5 3.66 9.15 8.44 9.9v-7H7.9v-2.9h2.54V9.85c0-2.51 1.49-3.89 3.78-3.89 1.09 0 2.23.19 2.23.19v2.47h-1.26c-1.24 0-1.63.77-1.63 1.56v1.88h2.78l-.45 2.9h-2.33v7a10 10 0 0 0 8.44-9.9c0-5.53-4.5-10.02-10-10.02Z"/></svg>
+                </a>
+                <a href="#/mock-tests" title="Mock Tests" aria-label="Mock Tests">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42Z"/></svg>
+                </a>
+                <a href="#/profile" title="Community" aria-label="Community">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028ZM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418Zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418Z"/></svg>
+                </a>
+                <a href="#/mentorships" title="Mentorships" aria-label="Mentors">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M21.58 7.19a2.5 2.5 0 0 0-1.76-1.77C18.25 5 12 5 12 5s-6.25 0-7.82.42A2.5 2.5 0 0 0 2.42 7.19 26 26 0 0 0 2 12a26 26 0 0 0 .42 4.81 2.5 2.5 0 0 0 1.76 1.77C5.75 19 12 19 12 19s6.25 0 7.82-.42a2.5 2.5 0 0 0 1.76-1.77A26 26 0 0 0 22 12a26 26 0 0 0-.42-4.81ZM10 15V9l5.2 3L10 15Z"/></svg>
+                </a>
               </div>
             </div>
 
@@ -208,10 +232,13 @@
               <div class="footer-col">
                 <h4>Products</h4>
                 <a href="#/explore">Brand &amp; Engage Talent</a>
-                <a href="#/organizer">Organizer ATS Pipeline</a>
+                <a href="#/organizer">AI Sourcing &amp; ATS Agent</a>
                 <a href="#/bigdata">FTS5 Search Engine</a>
                 <a href="#/bigdata">LRU Cache &amp; Telemetry</a>
                 <a href="#/practice">VM Code Sandbox</a>
+                <h4>Mentorship</h4>
+                <a href="#/mentorships">Be a Mentor</a>
+                <a href="#/mentorships">Explore Mentors</a>
                 <h4>Legal</h4>
                 <a href="#/bigdata">Educational Showcase Notice</a>
                 <a href="#/profile">Account &amp; Demo Data</a>
@@ -223,6 +250,9 @@
                 <a href="#/explore?category=hackathon">Hackathons</a>
                 <a href="#/explore?category=quiz">Quizzes &amp; Assessments</a>
                 <a href="#/explore?category=scholarship">Scholarships &amp; Grants</a>
+                <h4>Apply</h4>
+                <a href="#/explore?category=internship">Internships</a>
+                <a href="#/explore?category=job">Jobs</a>
                 <h4>For Business</h4>
                 <a href="#/organizer">Post an Opportunity</a>
                 <a href="#/organizer">Candidate Screening ATS</a>
@@ -230,24 +260,32 @@
               </div>
 
               <div class="footer-col">
-                <h4>Learn &amp; Practice</h4>
+                <h4>Learn</h4>
                 <a href="#/courses">Courses &amp; Prep Tracks</a>
+                <a href="#/courses">Resources &amp; Syllabus</a>
+                <h4>Practice</h4>
                 <a href="#/practice">100-Day Coding Sprint</a>
                 <a href="#/practice?slug=code-conquest-lru-eviction-sim">Code Conquest</a>
                 <a href="#/mock-tests">Role-Based Mock Tests</a>
                 <a href="#/mock-interviews">Guided Mock Interviews</a>
-                <a href="#/mentorships">1:1 Mentorships</a>
+                <h4>Showcase</h4>
+                <a href="#/bigdata">Big-Data Architecture Lab</a>
+                <a href="#/profile">My Activity &amp; Portfolio</a>
               </div>
 
               <div class="footer-col footer-cta-col">
-                <div class="hiring-badge">We're <span class="hiring-pill-yellow">Hiring!</span></div>
-                <a href="#/organizer" class="footer-arrow-link">Host an Event ↗</a>
-                <a href="#/bigdata" class="footer-arrow-link">Inspect Architecture ↗</a>
+                <div class="hiring-wordmark">
+                  <span class="hiring-blue">We're</span>
+                  <span class="hiring-pill-yellow">Hiring!</span>
+                </div>
+                <div class="stripe-border stripe-mini"></div>
+                <a href="#/organizer" class="footer-arrow-link">Host an Event <span>↗</span></a>
+                <a href="#/bigdata" class="footer-arrow-link">Inspect Architecture <span>↗</span></a>
                 <p class="stay-updated">Stay updated with opportunities (saved locally in SQLite):</p>
                 <form class="newsletter-box" id="newsletterForm">
-                  <input type="email" id="newsletterEmail" placeholder="Enter your email..." required />
+                  <input type="email" id="newsletterEmail" placeholder="Subscribe to our newsletter..." autocomplete="email" required />
                   <button type="submit" aria-label="Subscribe">
-                    <span class="material-icons-outlined">send</span>
+                    <span class="material-icons-outlined" style="font-size:17px">send</span>
                   </button>
                 </form>
               </div>
@@ -324,11 +362,11 @@
       <form id="loginForm" class="host-form">
         <label>
           Email
-          <input type="email" id="loginEmail" value="candidate@unstop-edu.local" required />
+          <input type="email" id="loginEmail" autocomplete="email" value="candidate@unstop-edu.local" required />
         </label>
         <label>
           Password
-          <input type="password" id="loginPassword" value="Demo@123" required />
+          <input type="password" id="loginPassword" autocomplete="current-password" value="Demo@123" required />
         </label>
         <button type="submit" class="btn-primary-pill full-width">Sign In</button>
       </form>
@@ -337,7 +375,7 @@
         <div class="form-row">
           <label>
             Full Name
-            <input type="text" id="regName" placeholder="e.g. Priya Nair" required />
+            <input type="text" id="regName" autocomplete="name" placeholder="e.g. Priya Nair" required />
           </label>
           <label>
             Role
@@ -349,7 +387,7 @@
         </div>
         <label>
           Email
-          <input type="email" id="regEmail" placeholder="priya@college.edu" required />
+          <input type="email" id="regEmail" autocomplete="email" placeholder="priya@college.edu" required />
         </label>
         <div class="form-row">
           <label>
@@ -358,7 +396,7 @@
           </label>
           <label>
             Password (min 6 chars)
-            <input type="password" id="regPassword" minlength="6" required />
+            <input type="password" id="regPassword" autocomplete="new-password" minlength="6" required />
           </label>
         </div>
         <button type="submit" class="btn-primary-pill full-width">Create Account &amp; Sign In</button>

@@ -12,6 +12,7 @@ const { createApiDispatcher } = require('./src/routes/api');
 
 const ROOT_DIR = __dirname;
 const JS_DIR = path.join(ROOT_DIR, 'js');
+const ASSETS_DIR = path.join(ROOT_DIR, 'assets');
 
 const MIME_TYPES = {
   '.html': 'text/html; charset=utf-8',
@@ -20,12 +21,17 @@ const MIME_TYPES = {
   '.json': 'application/json; charset=utf-8',
   '.svg': 'image/svg+xml',
   '.png': 'image/png',
+  '.jpg': 'image/jpeg',
+  '.jpeg': 'image/jpeg',
+  '.webp': 'image/webp',
   '.ico': 'image/x-icon'
 };
 
+const FAVICON_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#1C4980"/><text x="32" y="42" text-anchor="middle" font-family="Arial,sans-serif" font-size="28" font-weight="800" fill="#FFFFFF">un</text></svg>`;
+
 function resolveSafeStaticFile(pathname) {
   let reqPath = pathname === '/' ? '/index.html' : pathname;
-  // Whitelist only root frontend assets and /js/*
+  // Whitelist only root frontend assets, /js/*, and /assets/*
   const allowedRoot = new Set(['/index.html', '/styles.css', '/app.js']);
   if (allowedRoot.has(reqPath)) {
     return path.join(ROOT_DIR, reqPath.slice(1));
@@ -33,6 +39,12 @@ function resolveSafeStaticFile(pathname) {
   if (reqPath.startsWith('/js/')) {
     const candidate = path.resolve(ROOT_DIR, reqPath.slice(1));
     if (candidate.startsWith(JS_DIR + path.sep) && fs.existsSync(candidate) && fs.statSync(candidate).isFile()) {
+      return candidate;
+    }
+  }
+  if (reqPath.startsWith('/assets/')) {
+    const candidate = path.resolve(ROOT_DIR, reqPath.slice(1));
+    if (candidate.startsWith(ASSETS_DIR + path.sep) && fs.existsSync(candidate) && fs.statSync(candidate).isFile()) {
       return candidate;
     }
   }
@@ -66,12 +78,22 @@ function createAppServer(options = {}) {
       return;
     }
 
+    if (parsedUrl.pathname === '/favicon.ico') {
+      res.writeHead(200, {
+        'Content-Type': 'image/svg+xml',
+        'Cache-Control': 'public, max-age=86400'
+      });
+      res.end(FAVICON_SVG);
+      return;
+    }
+
     const staticFile = resolveSafeStaticFile(parsedUrl.pathname);
     if (staticFile && fs.existsSync(staticFile)) {
       const ext = path.extname(staticFile);
       const mime = MIME_TYPES[ext] || 'application/octet-stream';
       res.writeHead(200, {
         'Content-Type': mime,
+        'Cache-Control': ext === '.jpg' || ext === '.png' || ext === '.webp' ? 'public, max-age=3600' : 'no-cache',
         'X-Content-Type-Options': 'nosniff'
       });
       fs.createReadStream(staticFile).pipe(res);

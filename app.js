@@ -43,6 +43,12 @@ async function route() {
   const { path, params } = parseHash();
   updateActiveSidebar(path, params);
 
+  // Keep track of route changes to clean up any view-level timers (e.g. Featured auto-scroll)
+  if (typeof window.__unstopCleanup === 'function') {
+    window.__unstopCleanup();
+    window.__unstopCleanup = null;
+  }
+
   try {
     if (path === '/' || path === '/home') {
       await renderHomeView(appView);
@@ -90,7 +96,9 @@ async function refreshAuthAndNotifications() {
 function updateAuthHeaderUi() {
   const btnLabel = document.getElementById('authBtnLabel');
   const authBtn = document.getElementById('authActionBtn');
+  const roleCard = document.getElementById('sidebarRoleBtn');
   const roleLabel = document.getElementById('sidebarRoleLabel');
+  const notifWrap = document.getElementById('notifWrap');
 
   const roleMap = {
     candidate: 'Talent',
@@ -99,18 +107,24 @@ function updateAuthHeaderUi() {
     admin: 'Admin'
   };
 
+  if (roleCard) {
+    roleCard.style.display = state.user ? 'flex' : 'none';
+  }
+  if (notifWrap) {
+    notifWrap.style.display = state.user ? 'block' : 'none';
+  }
   if (roleLabel) {
     roleLabel.textContent = state.user ? (roleMap[state.user.role] || 'Talent') : 'Talent';
   }
-  if (!btnLabel) return;
+  if (!btnLabel || !authBtn) return;
   if (state.user) {
+    authBtn.className = 'avatar-circle-btn signed-in';
     btnLabel.textContent = state.user.avatar_initials || state.user.name.slice(0, 2).toUpperCase();
-    authBtn?.classList.add('signed-in');
-    if (authBtn) authBtn.title = `${state.user.name} (${state.user.role}) — View Profile`;
+    authBtn.title = `${state.user.name} (${state.user.role}) — View Profile`;
   } else {
-    btnLabel.innerHTML = `<span class="material-icons-outlined" style="font-size:20px">person</span>`;
-    authBtn?.classList.remove('signed-in');
-    if (authBtn) authBtn.title = 'Sign In / Demo Role Switcher';
+    authBtn.className = 'btn-login-pill';
+    btnLabel.innerHTML = `<span class="material-icons-outlined" style="font-size:16px">login</span><span>Login</span>`;
+    authBtn.title = 'Sign In / Demo Role Switcher';
   }
 }
 
