@@ -39,8 +39,32 @@ const CATEGORY_CARDS = [
   }
 ];
 
-// Showcase Poster Templates combining our generated editorial 2:3 art & crisp graphic posters
+// Featured Poster Themes: first 4 use exact Ultra-HD 2:3 screenshot posters, followed by HD posters for interval sliding
 const POSTER_THEMES = [
+  {
+    kind: 'shot',
+    img: '/assets/feat-brandstorm.png',
+    title: "L'Oréal Brandstorm 2027",
+    pills: ['REGISTER NOW!']
+  },
+  {
+    kind: 'shot',
+    img: '/assets/feat-whosthat.png',
+    title: 'NDTV Whosthat360 National Talent Hunt 4.0',
+    pills: ['Register Now']
+  },
+  {
+    kind: 'shot',
+    img: '/assets/feat-womenworth.png',
+    title: 'Women For Worth',
+    pills: ['Register Now']
+  },
+  {
+    kind: 'shot',
+    img: '/assets/feat-creator.png',
+    title: 'Unstop Creator Circle',
+    pills: ['Register Now!']
+  },
   {
     kind: 'image',
     img: '/assets/poster-1.jpg',
@@ -53,32 +77,6 @@ const POSTER_THEMES = [
     badgeColor: '#FFFFFF',
     ctaLabel: 'Register Now',
     pills: ['Online', 'Free']
-  },
-  {
-    kind: 'art-quiz',
-    bg: 'radial-gradient(circle at 75% 15%, #FFFFFF 0%, #EDE9FE 36%, #C4B5FD 100%)',
-    textColor: '#2E1065',
-    subColor: '#6D28D9',
-    accentBg: '#5B21B6',
-    accentColor: '#FFFFFF',
-    badgeBg: 'rgba(255,255,255,0.85)',
-    badgeColor: '#3B0764',
-    ctaLabel: 'PARTICIPATE NOW',
-    pills: ['Online', 'Free'],
-    prizeChip: '₹2.5 LAKHS* CASH PRIZE'
-  },
-  {
-    kind: 'art-speed',
-    bg: 'radial-gradient(ellipse at 55% 62%, rgba(239,68,68,0.45) 0%, rgba(15,15,20,0.98) 54%, #09090D 100%)',
-    textColor: '#FFFFFF',
-    subColor: '#FB7185',
-    accentBg: '#EF4444',
-    accentColor: '#FFFFFF',
-    badgeBg: 'rgba(255,255,255,0.12)',
-    badgeColor: '#FFFFFF',
-    ctaLabel: 'Registrations Open',
-    pills: ['Online', 'Free'],
-    slogan: 'CHALLENGE THE BUILDER IN YOU'
   },
   {
     kind: 'image',
@@ -117,18 +115,6 @@ const POSTER_THEMES = [
     badgeBg: 'rgba(255,255,255,0.22)',
     badgeColor: '#FFFFFF',
     ctaLabel: 'Join Bootcamp',
-    pills: ['Online', 'Free']
-  },
-  {
-    kind: 'art-pixel',
-    bg: '#06070B',
-    textColor: '#FFFFFF',
-    subColor: '#A78BFA',
-    accentBg: '#34D399',
-    accentColor: '#052E16',
-    badgeBg: 'rgba(255,255,255,0.10)',
-    badgeColor: '#FFFFFF',
-    ctaLabel: 'Register Now',
     pills: ['Online', 'Free']
   }
 ];
@@ -657,118 +643,27 @@ export async function renderHomeView(root) {
 }
 
 function buildPosterInnerHtml(item, t) {
-  if (t.kind === 'image') {
-    return `
-      <img src="${t.img}" alt="" class="poster-bg-img" loading="eager" />
-      <div class="poster-img-scrim" style="background:${t.overlay}"></div>
-      <div class="poster-top-row">
-        <span class="poster-org-pill" style="background:${t.badgeBg};color:${t.badgeColor}">
-          <span class="poster-org-dot">${esc(item.orgLogo)}</span>
-          ${esc(item.orgName)}
-        </span>
-      </div>
-      <div class="poster-center">
-        <div class="poster-kicker" style="color:${t.subColor}">${esc(item.subType || item.category)}</div>
-        <div class="poster-headline">${esc(item.title)}</div>
-        <div class="poster-meta-mini" style="color:${t.textColor}">
-          <span>${esc(item.rewardLabel)}</span>
-        </div>
-      </div>
-      <div class="poster-bottom-row">
-        <span class="poster-cta" style="background:${t.accentBg};color:${t.accentColor}">${t.ctaLabel}</span>
-      </div>
-    `;
+  if (t.kind === 'shot') {
+    return `<img src="${t.img}" alt="${esc(t.title || item.title)}" class="poster-shot-img" loading="eager" />`;
   }
 
-  if (t.kind === 'art-quiz') {
-    return `
-      <div class="poster-art-layer" aria-hidden="true">
-        <div class="quiz-spotlight"></div>
-        <div class="quiz-confetti qc1"></div>
-        <div class="quiz-confetti qc2"></div>
-        <div class="quiz-confetti qc3"></div>
-      </div>
-      <div class="poster-top-row" style="justify-content:space-between">
-        <span class="poster-org-pill" style="background:${t.badgeBg};color:${t.badgeColor}">
-          <span class="poster-org-dot">${esc(item.orgLogo)}</span>
-          ${esc(item.orgName)}
-        </span>
-        <span class="poster-quiz-badge">QUIZ</span>
-      </div>
-      <div class="poster-center" style="text-align:center">
-        <div class="poster-kicker" style="color:${t.subColor}">CURIOSITY CREATES</div>
-        <div class="poster-headline quiz-headline">CHAMPIONS</div>
-        <div class="poster-quiz-sub">One Quiz,<br/>Extraordinary Opportunities.</div>
-        <div class="poster-prize-box">
-          <span class="material-icons-outlined" style="font-size:16px;color:#6D28D9">emoji_events</span>
-          <span>${esc(item.rewardLabel || t.prizeChip)}</span>
-        </div>
-        <div class="poster-mini-title-dark">${esc(item.title)}</div>
-      </div>
-      <div class="poster-bottom-row">
-        <span class="poster-cta" style="background:${t.accentBg};color:${t.accentColor};width:100%;text-align:center">${t.ctaLabel}</span>
-      </div>
-    `;
-  }
-
-  if (t.kind === 'art-speed') {
-    return `
-      <svg viewBox="0 0 240 360" class="poster-bg-svg" aria-hidden="true">
-        <path d="M-20 260 Q80 180 160 245 T270 215" stroke="#EF4444" stroke-width="2.5" fill="none" opacity="0.85"/>
-        <path d="M-20 278 Q90 210 175 260 T270 230" stroke="#F87171" stroke-width="1.5" fill="none" opacity="0.6"/>
-        <path d="M18 308 L46 292 L46 324 Z" fill="none" stroke="rgba(248,113,113,0.45)" stroke-width="1.8"/>
-        <path d="M196 112 L214 102 L214 122 Z" fill="none" stroke="rgba(248,113,113,0.35)" stroke-width="1.5"/>
-        <circle cx="152" cy="242" r="56" fill="url(#redGlow)" opacity="0.45"/>
-        <defs><radialGradient id="redGlow"><stop offset="0%" stop-color="#EF4444"/><stop offset="100%" stop-color="transparent"/></radialGradient></defs>
-      </svg>
-      <div class="poster-top-row" style="justify-content:center">
-        <span class="poster-org-pill" style="background:${t.badgeBg};color:${t.badgeColor}">
-          <span class="poster-org-dot">${esc(item.orgLogo)}</span>
-          ${esc(item.orgName)}
-        </span>
-      </div>
-      <div class="poster-center" style="text-align:center;margin-top:12px">
-        <div class="poster-headline speed-headline">${esc(item.title)}</div>
-        <div class="poster-speed-band">${esc(t.slogan)}</div>
-        <div class="poster-speed-pill">Season 2027 registrations open now</div>
-      </div>
-      <div class="poster-bottom-row">
-        <span class="poster-cta" style="background:${t.accentBg};color:${t.accentColor}">${t.ctaLabel}</span>
-      </div>
-    `;
-  }
-
-  // art-pixel (inspired by dark vibrant geometric pixel-grid bootcamp card)
   return `
-    <svg viewBox="0 0 240 360" class="poster-bg-svg" aria-hidden="true">
-      <rect x="0" y="0" width="44" height="44" fill="#FF9900"/>
-      <circle cx="33" cy="11" r="10" fill="#EC4899"/>
-      <rect x="44" y="0" width="22" height="22" fill="#A855F7"/>
-      <rect x="44" y="22" width="22" height="22" fill="#34D399"/>
-      <path d="M90 198 H150 L142 232 C138 248 102 248 98 232 Z" fill="none" stroke="rgba(255,255,255,0.28)" stroke-dasharray="3 4" stroke-width="2"/>
-      <rect x="114" y="244" width="12" height="18" fill="none" stroke="rgba(255,255,255,0.28)" stroke-dasharray="3 3" stroke-width="2"/>
-      <rect x="96" y="262" width="48" height="10" rx="3" fill="none" stroke="rgba(255,255,255,0.28)" stroke-dasharray="3 3" stroke-width="2"/>
-      <rect x="184" y="210" width="56" height="56" fill="#EC4899"/>
-      <circle cx="212" cy="238" r="14" fill="#06070B"/>
-      <rect x="148" y="266" width="44" height="44" fill="#3B82F6"/>
-      <circle cx="170" cy="288" r="12" fill="#A855F7"/>
-      <rect x="192" y="266" width="48" height="48" fill="#84CC16"/>
-      <circle cx="204" cy="278" r="6" fill="#06070B"/><circle cx="228" cy="278" r="6" fill="#06070B"/><circle cx="216" cy="298" r="6" fill="#06070B"/>
-      <rect x="148" y="310" width="44" height="50" fill="#F97316"/>
-      <circle cx="170" cy="336" r="12" fill="#06070B"/>
-      <rect x="192" y="314" width="48" height="46" fill="#34D399"/>
-      <circle cx="205" cy="328" r="6" fill="#06070B"/><circle cx="228" cy="346" r="6" fill="#06070B"/>
-    </svg>
-    <div class="poster-top-row" style="justify-content:flex-end">
+    <img src="${t.img}" alt="" class="poster-bg-img" loading="eager" />
+    <div class="poster-img-scrim" style="background:${t.overlay}"></div>
+    <div class="poster-top-row">
       <span class="poster-org-pill" style="background:${t.badgeBg};color:${t.badgeColor}">
+        <span class="poster-org-dot">${esc(item.orgLogo)}</span>
         ${esc(item.orgName)}
       </span>
     </div>
-    <div class="poster-center" style="margin-top:16px">
-      <div class="poster-headline pixel-headline">${esc(item.title)}</div>
-      <div style="font-size:11px;color:#D1D5DB;margin-top:8px;max-width:165px">Want to build the future?<br/>Register now →</div>
+    <div class="poster-center">
+      <div class="poster-kicker" style="color:${t.subColor}">${esc(item.subType || item.category)}</div>
+      <div class="poster-headline">${esc(item.title)}</div>
+      <div class="poster-meta-mini" style="color:${t.textColor}">
+        <span>${esc(item.rewardLabel)}</span>
+      </div>
     </div>
-    <div class="poster-bottom-row" style="justify-content:flex-start">
+    <div class="poster-bottom-row">
       <span class="poster-cta" style="background:${t.accentBg};color:${t.accentColor}">${t.ctaLabel}</span>
     </div>
   `;
@@ -780,9 +675,11 @@ function renderFeaturedCards(items) {
   track.innerHTML = items.map((item, idx) => {
     const t = POSTER_THEMES[idx % POSTER_THEMES.length];
     const pills = t.pills || [item.mode || 'Online'];
+    const title = t.title || item.title;
+    const isShot = t.kind === 'shot';
     return `
     <article class="featured-card">
-      <a href="#/opportunity/${item.id}" class="featured-poster" style="${t.bg ? `background:${t.bg};` : ''}color:${t.textColor}">
+      <a href="#/opportunity/${item.id}" class="featured-poster ${isShot ? 'featured-poster-shot' : ''}" style="${t.bg ? `background:${t.bg};` : ''}${t.textColor ? `color:${t.textColor};` : ''}">
         ${buildPosterInnerHtml(item, t)}
       </a>
       <div class="featured-body">
@@ -790,35 +687,12 @@ function renderFeaturedCards(items) {
           <div class="mini-pills">
             ${pills.map((p) => `<span class="mini-pill">${esc(p)}</span>`).join('')}
           </div>
-          <button class="heart-btn material-icons-outlined ${item.bookmarked ? 'liked' : ''}" data-bm-id="${item.id}" aria-label="Bookmark">
-            ${item.bookmarked ? 'favorite' : 'favorite_border'}
-          </button>
         </div>
-        <a href="#/opportunity/${item.id}" class="featured-title">${esc(item.title)}</a>
+        <a href="#/opportunity/${item.id}" class="featured-title">${esc(title)}</a>
       </div>
     </article>
   `;
   }).join('');
-
-  track.querySelectorAll('[data-bm-id]').forEach((btn) => {
-    btn.addEventListener('click', async (e) => {
-      e.preventDefault();
-      if (!state.user) {
-        showToast('Sign in (or click 1-click Demo) to save bookmarks');
-        document.getElementById('authActionBtn')?.click();
-        return;
-      }
-      try {
-        const res = await apiFetch(`/api/v1/opportunities/${btn.dataset.bmId}/bookmark`, { method: 'POST' });
-        const liked = res.data.bookmarked;
-        btn.classList.toggle('liked', liked);
-        btn.textContent = liked ? 'favorite' : 'favorite_border';
-        showToast(liked ? 'Saved to bookmarks' : 'Removed from bookmarks');
-      } catch (err) {
-        showToast(err.message);
-      }
-    });
-  });
 }
 
 function renderOppCards(trackId, items) {
